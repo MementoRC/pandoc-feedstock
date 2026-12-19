@@ -13,7 +13,7 @@ source:
 
 build:
   number: 1
-  script: build
+  script: build.sh
 
 requirements:
   build:
@@ -30,14 +30,20 @@ requirements:
     - if: osx
       then:
         - ${{ compiler('cxx') }}
-    # ghc 9.6.7 build >= 4: win TH loading, static libffi, gmp/libiconv run_exports
-    - ghc ==9.6.7
+    # ghc 9.6.7 b3+ crashes in GHCi Integer code on win; 9.10.3 is used on all platforms
+    - ghc ==9.10.3
     - cabal ==3.18.2.0
     - if: not unix
       then:
         - m2-bash
         - m2-tar
         - m2-findutils
+        - m2-coreutils
+        - m2-grep
+        - m2-gzip
+        - m2-sed
+        - m2-gawk
+        - m2-diffutils
   host:
     - zlib
     - if: unix
