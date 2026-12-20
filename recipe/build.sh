@@ -46,7 +46,7 @@ if [[ "${target_platform:-}" == win-* ]]; then
   inc_dir="$LIBRARY_INC"
   lib_dir="$LIBRARY_LIB"
   # ghc's windres wrapper mangles the manifest path; deps and build-tools (alex, happy) need the flag too
-  printf 'package *\n  ghc-options: -fno-embed-manifest\n' >> cabal.project.local
+  printf 'package *\n  ghc-options: -fno-embed-manifest -fexternal-interpreter\n' >> cabal.project.local
   # autoconf eval under msys eats backslashes in native paths
   for v in CC CXX CPP LD AR NM RANLIB; do
     if [[ -n "${!v:-}" && "${!v}" != *" "* ]]; then
