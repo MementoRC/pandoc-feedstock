@@ -47,20 +47,6 @@ if [[ "${target_platform:-}" == win-* ]]; then
   lib_dir="$LIBRARY_LIB"
   # ghc's windres wrapper mangles the manifest path; deps and build-tools (alex, happy) need the flag too
   printf 'package *\n  ghc-options: -fno-embed-manifest\n' >> cabal.project.local
-  # DIAG: strip msvcrt from the global package db so ghci/TH linker loads only ucrt
-  GDB="$(ghc --print-global-package-db)"
-  if command -v cygpath >/dev/null 2>&1; then
-    GDB="$(cygpath -u "$GDB")"
-  fi
-  echo "DIAG msvcrt: global package db = $GDB"
-  echo "DIAG msvcrt: before"
-  grep -n 'msvcrt' "$GDB"/*.conf || true
-  sed -i -E 's/(^|[^[:alnum:]_])msvcrt([^[:alnum:]_]|$)/\1\2/g' "$GDB"/*.conf
-  echo "DIAG msvcrt: recache"
-  ghc-pkg recache --global
-  ghc-pkg check --global || true
-  echo "DIAG msvcrt: after"
-  grep -n 'msvcrt' "$GDB"/*.conf || echo "DIAG msvcrt: no msvcrt left"
   # autoconf eval under msys eats backslashes in native paths
   for v in CC CXX CPP LD AR NM RANLIB; do
     if [[ -n "${!v:-}" && "${!v}" != *" "* ]]; then
