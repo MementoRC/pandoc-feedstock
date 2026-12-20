@@ -13,6 +13,8 @@ source:
 
 build:
   number: 1
+  skip:
+    - not win
   script: build.sh
 
 requirements:
@@ -30,8 +32,8 @@ requirements:
     - if: osx
       then:
         - ${{ compiler('cxx') }}
-    # ghc 9.6.7 build >= 4: win TH loading, static libffi, gmp/libiconv run_exports
-    - ghc ==9.6.7
+    # ghc 9.10.3: win TH loading, static libffi, gmp/libiconv run_exports
+    - ghc ==9.10.3
     - cabal ==3.18.2.0
     - if: not unix
       then:
