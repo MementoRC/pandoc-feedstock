@@ -30,8 +30,8 @@ requirements:
     - if: osx
       then:
         - ${{ compiler('cxx') }}
-    # ghc 9.6.7 b3+ crashes in GHCi Integer code on win; 9.10.3 is used on all platforms
-    - ghc ==9.10.3
+    # ghc 9.10.3 build 3 carries the win GHCi conf fix; used on all platforms
+    - ghc ==9.10.3 *_3
     - cabal ==3.18.2.0
     - if: not unix
       then:

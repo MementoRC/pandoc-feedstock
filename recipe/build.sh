@@ -48,20 +48,6 @@ if [[ "${target_platform:-}" == win-* ]]; then
   lib_dir="$LIBRARY_LIB"
   # ghc's windres wrapper mangles the manifest path; deps and build-tools (alex, happy) need the flag too
   printf 'package *\n  ghc-options: -fno-embed-manifest\n' >> cabal.project.local
-  # ghc 9.10/9.12 win confs lack extra-ghci-libraries; GHCi/TH then crashes in fs.o (file open)
-  GHC_PKGDB="$(cygpath -u "$(ghc --print-libdir)")/package.conf.d"
-  echo "DIAG ghciconf: db = $GHC_PKGDB"
-  for f in "$GHC_PKGDB"/ghc-internal-*.conf "$GHC_PKGDB"/base-*.conf "$GHC_PKGDB"/ghc-prim-*.conf; do
-    [[ -f "$f" ]] || continue
-    # drop an existing field and its indented continuation lines, then append ours
-    awk 'BEGIN{skip=0} /^extra-ghci-libraries:/{skip=1; next} skip && /^[ \t]/{next} {skip=0; print}' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-    [[ -n "$(tail -c1 "$f")" ]] && echo >> "$f"
-    printf 'extra-ghci-libraries: wsock32 user32 shell32 kernel32 advapi32 mingwex ws2_32 shlwapi ole32 rpcrt4 ntdll ucrtbase\n' >> "$f"
-    echo "DIAG ghciconf: patched $(basename "$f")"
-  done
-  ghc-pkg recache --global
-  ghc-pkg check --global || true
-  grep -n 'extra-ghci-libraries' "$GHC_PKGDB"/*.conf || true
   # autoconf eval under msys eats backslashes in native paths
   for v in CC CXX CPP LD AR NM RANLIB; do
     if [[ -n "${!v:-}" && "${!v}" != *" "* ]]; then
