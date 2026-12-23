@@ -30,8 +30,8 @@ requirements:
     - if: osx
       then:
         - ${{ compiler('cxx') }}
-    # ghc 9.10.3 build 3 carries the win GHCi conf fix; used on all platforms
-    - ghc ==9.10.3 *_3
+    # ghc 9.6.7 build 8: win GHCi/TH fixed (gmp-10 ghci lib, perf flavour)
+    - ghc ==9.6.7 *_8
     - cabal ==3.18.2.0
     - if: not unix
       then:
