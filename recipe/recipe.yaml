@@ -22,7 +22,7 @@ requirements:
       then:
         - ${{ compiler('c') }}
         - ${{ stdlib('c') }}
-        - pkg-config
+        - pkgconf
     # ghc calls <triple>-clang++ for C++ sources (e.g. digest); ghc does not pull it in
     - if: linux
       then:
@@ -30,8 +30,8 @@ requirements:
     - if: osx
       then:
         - ${{ compiler('cxx') }}
-    # ghc 9.6.7 build 8: win GHCi/TH fixed (gmp-10 ghci lib, perf flavour)
-    - ghc ==9.6.7 *_8
+    # ghc 9.10.3: common Haskell base; b5+ has win perf build, ghcshim and ucrt run_export
+    - ghc ==9.10.3
     - cabal ==3.18.2.0
     - if: not unix
       then:
